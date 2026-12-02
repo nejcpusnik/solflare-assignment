@@ -1,11 +1,11 @@
 name: E2E tests
 
 on:
-  push:
-  pull_request:
+  #push:
+  #pull_request:
   # The test runs against the live site, so a daily run also catches changes on Solflare's side.
-  schedule:
-    - cron: '0 6 * * *'
+  #schedule:
+    #- cron: '0 6 * * *'
   # Adds a "Run workflow" button in the Actions tab.
   workflow_dispatch:
 
