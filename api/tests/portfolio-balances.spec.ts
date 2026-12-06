@@ -13,10 +13,12 @@ import type { BalancesResponse, TokensResponse } from './support/portfolioApi';
 test.describe('Scenario 2: net worth (POST /v2/portfolio/balances)', () => {
   test('net worth matches the portfolio totals and the sum of wallet values', async ({ request }, testInfo) => {
     // Send all requests at the same moment so they are priced as close together as possible.
-    const [balancesResponse, ...tokensResponses] = await Promise.all([
+    const [balancesResponse, tokensResponse1, tokensResponse2] = await Promise.all([
       postBalances(request, balancesBody(WALLET_ADDRESSES)),
-      ...WALLET_ADDRESSES.map((address) => getTokens(request, address, NETWORK)),
+      getTokens(request, WALLET_ADDRESSES[0], NETWORK),
+      getTokens(request, WALLET_ADDRESSES[1], NETWORK),
     ]);
+    const tokensResponses = [tokensResponse1, tokensResponse2];
 
     expect(balancesResponse.status(), 'balances endpoint should respond with 200').toBe(200);
     for (const tokensResponse of tokensResponses) {
@@ -46,16 +48,12 @@ test.describe('Scenario 2: net worth (POST /v2/portfolio/balances)', () => {
     });
 
     await test.step('each wallet value matches its own total portfolio value', async () => {
-      WALLET_ADDRESSES.forEach((address, index) => {
+      for (let i = 0; i < WALLET_ADDRESSES.length; i++) {
+        const address = WALLET_ADDRESSES[i];
         const wallet = balances.data.find((entry) => entry.publicKey === address);
         expect(wallet, `wallet ${address} should be in the response`).toBeDefined();
-        expectCloseTo(
-          wallet!.value,
-          portfolios[index].value.total,
-          CROSS_REQUEST_TOLERANCE,
-          `wallet value for ${address}`,
-        );
-      });
+        expectCloseTo(wallet!.value, portfolios[i].value.total, CROSS_REQUEST_TOLERANCE, `wallet value for ${address}`);
+      }
     });
   });
 
