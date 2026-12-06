@@ -12,6 +12,7 @@ import type { TokensResponse } from './support/portfolioApi';
  */
 test.describe('Scenario 1: total portfolio value (GET /v3/portfolio/tokens/{address})', () => {
   for (const address of WALLET_ADDRESSES) {
+    // One test per wallet: the wallet's total value in the response must add up.
     test(`total value is correct for ${address}`, async ({ request }, testInfo) => {
       // Steps 1 and 2: set network to mainnet, send the GET request.
       const response = await getTokens(request, address, NETWORK);
@@ -24,6 +25,7 @@ test.describe('Scenario 1: total portfolio value (GET /v3/portfolio/tokens/{addr
         contentType: 'application/json',
       });
 
+      // Extra: the wallet has tokens, no errors, and no negative amounts or prices.
       await test.step('response has the expected structure', async () => {
         expect(portfolio.tokens.length, 'wallet should hold at least one token').toBeGreaterThan(0);
         expect(portfolio.errors, 'API should not report partial errors').toEqual([]);
@@ -35,16 +37,19 @@ test.describe('Scenario 1: total portfolio value (GET /v3/portfolio/tokens/{addr
         }
       });
 
+      // Assignment: total = each token's amount x price, added up (no price counts as 0).
       await test.step('total value equals the sum of amount x price for every token', async () => {
         const calculatedTotal = sumTokenValues(portfolio.tokens);
         expectCloseTo(portfolio.value.total, calculatedTotal, SAME_RESPONSE_TOLERANCE, 'total portfolio value');
       });
 
+      // Assignment: total = stocks part + regular tokens part.
       await test.step('total value equals stocks value + tokens value', async () => {
         const stocksPlusTokens = portfolio.stocksValue.total + portfolio.tokensValue.total;
         expectCloseTo(portfolio.value.total, stocksPlusTokens, SAME_RESPONSE_TOLERANCE, 'stocks + tokens value');
       });
 
+      // Extra: each part adds up from its own tokens, so swapped parts are caught.
       await test.step('stocks and tokens subtotals match their own tokens', async () => {
         const stocks = portfolio.tokens.filter((token) => token.isStock);
         const regularTokens = portfolio.tokens.filter((token) => !token.isStock);
