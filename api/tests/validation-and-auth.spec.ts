@@ -119,6 +119,7 @@ test.describe('Requests without an Authorization header', () => {
 // 1: The token works without the word "Bearer". The standard format 
 //  is Authorization: Bearer <uuid>
 // 2: a missing network on both endpoints still returns 200
-// 3: The error formats do not match. A 400 error comes back as 
-//  JSON with a message field, but a 403 for a wrong token comes 
-//  back as plain text.
+// 3: The error formats do not match. Some errors are JSON with a
+//  "message" field (400 missing pubkeys, 400 wrong network), some are
+//  JSON with an "error" field (400 invalid pubkey, 422 currency), and a
+//  403 for a wrong token comes back as plain text.
