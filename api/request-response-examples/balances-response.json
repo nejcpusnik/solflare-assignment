@@ -1,0 +1,31 @@
+{
+  "200 success": {
+    "netWorth": 135,
+    "data": [
+      { "publicKey": "96Y3j66AX16noUAAVriW8bmwTGzV1PVqBKCEArPd5fuU", "value": 105 },
+      { "publicKey": "7eXxD3vQww9cgBgD3gb7iqTriAzAmCBXFBMpdDi71P3i", "value": 30 }
+    ]
+  },
+
+  
+  "400 missing pubkeys (uses message)": {
+    "type": "HttpValidationError",
+    "message": "\"pubkeys\" is required",
+    "code": 400
+  },
+  "400 unsupported network (uses message)": {
+    "type": "HttpValidationError",
+    "message": "\"network\" must be one of [mainnet, devnet, testnet]",
+    "code": 400
+  },
+  "400 address without the 1 prefix, or invalid address (uses error)": {
+    "error": "Invalid pubkey data.",
+    "status": 400
+  },
+  "422 unsupported currency (uses error)": {
+    "error": "Unsupported currency.",
+    "status": 422
+  },
+  "403 wrong token (plain text, not JSON)": "Invalid API key!",
+  "403 no Authorization header (Cloudflare HTML page, not JSON)": "<title>Attention Required! | Cloudflare</title>"
+}

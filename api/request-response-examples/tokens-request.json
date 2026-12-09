@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "url": "https://wallet-api.solflare.com/v3/portfolio/tokens/96Y3j66AX16noUAAVriW8bmwTGzV1PVqBKCEArPd5fuU?network=mainnet",
+  "headers": {
+    "Authorization": "Bearer <random uuid4, made once per test worker>"
+  },
+  "body": null
+}

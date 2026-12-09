@@ -1,0 +1,12 @@
+{
+  "tokens": [
+    { "symbol": "SOL", "totalUiAmount": 0.5, "isStock": false, "price": { "price": 140 } },
+    { "symbol": "USDC", "totalUiAmount": 10, "isStock": false, "price": { "price": 1 } },
+    { "symbol": "TSLAx", "totalUiAmount": 0.1, "isStock": true, "price": { "price": 250 } },
+    { "symbol": "JUNK", "totalUiAmount": 500, "isStock": false, "price": null }
+  ],
+  "value": { "total": 105 },
+  "tokensValue": { "total": 80 },
+  "stocksValue": { "total": 25 },
+  "errors": []
+}
